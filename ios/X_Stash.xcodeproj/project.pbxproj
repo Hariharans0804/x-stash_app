@@ -11,6 +11,17 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		1DC8B85A068745C68A892171 /* Poppins-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CE81C35CFE194B74ADCA15A9 /* Poppins-Black.ttf */; };
+		1447AE5B885445CD8378183B /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 27F3ED05C14943ED97AC011F /* Poppins-Bold.ttf */; };
+		4E415F936FE64C59AB1694E0 /* Poppins-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 305789BEFB2D41B080B185FF /* Poppins-ExtraBold.ttf */; };
+		D615E7DADEBA4D73BA701ED2 /* Poppins-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EEE498BF2ABE492FB7CB8AFB /* Poppins-ExtraLight.ttf */; };
+		3D1165193B734CC0BDBBB1A8 /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4DA6107AE77F43098629ADC8 /* Poppins-Light.ttf */; };
+		2CA0A7864BAC4FA8888956B2 /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AA60DE27C63B413AA4E43025 /* Poppins-Medium.ttf */; };
+		AE270DC7286A4E3FA9A466CD /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0A19915A91D14B018446FB76 /* Poppins-Regular.ttf */; };
+		EB79417A16FD48B69EF7252C /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F4074E0B853F4C989D957E0B /* Poppins-SemiBold.ttf */; };
+		6DC7E59F0B2B496D924CDC83 /* Poppins-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CD9CF075916A4C24AB2C0271 /* Poppins-Thin.ttf */; };
+		4472A2A553B64598A5D729DF /* Roboto-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CE275A83C12440B1A3C4ADF7 /* Roboto-Bold.ttf */; };
+		783D740DF0C1495C9DD511E8 /* Roboto-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 384206B22584433394F738A8 /* Roboto-Light.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -24,6 +35,17 @@
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = X_Stash/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = X_Stash/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		CE81C35CFE194B74ADCA15A9 /* Poppins-Black.ttf */ = {isa = PBXFileReference; name = "Poppins-Black.ttf"; path = "../src/assets/fonts/Poppins-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		27F3ED05C14943ED97AC011F /* Poppins-Bold.ttf */ = {isa = PBXFileReference; name = "Poppins-Bold.ttf"; path = "../src/assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		305789BEFB2D41B080B185FF /* Poppins-ExtraBold.ttf */ = {isa = PBXFileReference; name = "Poppins-ExtraBold.ttf"; path = "../src/assets/fonts/Poppins-ExtraBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		EEE498BF2ABE492FB7CB8AFB /* Poppins-ExtraLight.ttf */ = {isa = PBXFileReference; name = "Poppins-ExtraLight.ttf"; path = "../src/assets/fonts/Poppins-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		4DA6107AE77F43098629ADC8 /* Poppins-Light.ttf */ = {isa = PBXFileReference; name = "Poppins-Light.ttf"; path = "../src/assets/fonts/Poppins-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		AA60DE27C63B413AA4E43025 /* Poppins-Medium.ttf */ = {isa = PBXFileReference; name = "Poppins-Medium.ttf"; path = "../src/assets/fonts/Poppins-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		0A19915A91D14B018446FB76 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; name = "Poppins-Regular.ttf"; path = "../src/assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F4074E0B853F4C989D957E0B /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; name = "Poppins-SemiBold.ttf"; path = "../src/assets/fonts/Poppins-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		CD9CF075916A4C24AB2C0271 /* Poppins-Thin.ttf */ = {isa = PBXFileReference; name = "Poppins-Thin.ttf"; path = "../src/assets/fonts/Poppins-Thin.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		CE275A83C12440B1A3C4ADF7 /* Roboto-Bold.ttf */ = {isa = PBXFileReference; name = "Roboto-Bold.ttf"; path = "../src/assets/fonts/Roboto-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		384206B22584433394F738A8 /* Roboto-Light.ttf */ = {isa = PBXFileReference; name = "Roboto-Light.ttf"; path = "../src/assets/fonts/Roboto-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -74,6 +96,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				8F45E6DF55F948C5ACBCCD88 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -96,6 +119,25 @@
 			);
 			path = Pods;
 			sourceTree = "<group>";
+		};
+		8F45E6DF55F948C5ACBCCD88 /* Resources */ = {
+			isa = "PBXGroup";
+			children = (
+				CE81C35CFE194B74ADCA15A9 /* Poppins-Black.ttf */,
+				27F3ED05C14943ED97AC011F /* Poppins-Bold.ttf */,
+				305789BEFB2D41B080B185FF /* Poppins-ExtraBold.ttf */,
+				EEE498BF2ABE492FB7CB8AFB /* Poppins-ExtraLight.ttf */,
+				4DA6107AE77F43098629ADC8 /* Poppins-Light.ttf */,
+				AA60DE27C63B413AA4E43025 /* Poppins-Medium.ttf */,
+				0A19915A91D14B018446FB76 /* Poppins-Regular.ttf */,
+				F4074E0B853F4C989D957E0B /* Poppins-SemiBold.ttf */,
+				CD9CF075916A4C24AB2C0271 /* Poppins-Thin.ttf */,
+				CE275A83C12440B1A3C4ADF7 /* Roboto-Bold.ttf */,
+				384206B22584433394F738A8 /* Roboto-Light.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+			path = "";
 		};
 /* End PBXGroup section */
 
@@ -159,6 +201,17 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				1DC8B85A068745C68A892171 /* Poppins-Black.ttf in Resources */,
+				1447AE5B885445CD8378183B /* Poppins-Bold.ttf in Resources */,
+				4E415F936FE64C59AB1694E0 /* Poppins-ExtraBold.ttf in Resources */,
+				D615E7DADEBA4D73BA701ED2 /* Poppins-ExtraLight.ttf in Resources */,
+				3D1165193B734CC0BDBBB1A8 /* Poppins-Light.ttf in Resources */,
+				2CA0A7864BAC4FA8888956B2 /* Poppins-Medium.ttf in Resources */,
+				AE270DC7286A4E3FA9A466CD /* Poppins-Regular.ttf in Resources */,
+				EB79417A16FD48B69EF7252C /* Poppins-SemiBold.ttf in Resources */,
+				6DC7E59F0B2B496D924CDC83 /* Poppins-Thin.ttf in Resources */,
+				4472A2A553B64598A5D729DF /* Roboto-Bold.ttf in Resources */,
+				783D740DF0C1495C9DD511E8 /* Roboto-Light.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -95,3 +95,65 @@ To learn more about React Native, take a look at the following resources:
 - [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
 - [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
 - [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+
+<!-- ================================================================= -->
+
+1. Change app name for Android
+
+Edit android/app/src/main/res/values/strings.xml:
+
+<resources>
+    <string name="app_name">X-Stash</string>
+</resources>
+
+2. Change app name for iOS (if you plan to build iOS later)
+
+Open ios/X_Stash/Info.plist and update:
+
+<key>CFBundleDisplayName</key>
+<string>X-Stash</string>
+
+3. (Optional) Centralized config via app.json
+
+You can also set the name in app.json (used by Expo and some tools):
+
+{
+  "name": "X_Stash",
+  "displayName": "X-Stash"
+}
+
+4. Rebuild the app
+
+After making changes, rebuild to see it on the emulator/home screen:
+
+npx react-native run-android
+
+
+<!-- ========================================================== -->
+
+npm i @hookform/resolvers
+npm install @react-navigation/drawer
+npm install @react-navigation/native
+npm install @react-navigation/stack
+npm i axios
+npm i country-state-city
+npm i lucide-react-native
+npm i react-hook-form 
+npm i react-native-calendars
+npm i react-native-dotenv
+npm i react-native-element-dropdown
+npm install react-native-gesture-handler
+npm i react-native-mmkv
+npm install react-native-reanimated
+npm install react-native-worklets
+npm i react-native-screens
+npm i react-native-svg
+npm i react-native-svg-transformer
+npm i react-native-toast-message
+npm i yup
+
+<!-- For React Native versions 0.69 and above: -->
+npx react-native-asset
+
+<!-- For React Native versions older than 0.69: -->
+npx react-native link
