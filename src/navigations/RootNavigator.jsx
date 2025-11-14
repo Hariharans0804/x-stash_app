@@ -1,80 +1,95 @@
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, View } from 'react-native';
 import { createStackNavigator } from '@react-navigation/stack';
-import { createDrawerNavigator } from '@react-navigation/drawer'
+import { createDrawerNavigator } from '@react-navigation/drawer';
 import { Colors } from '../constants';
 import CustomDrawerContent from './CustomDrawerContent';
 import { CustomHeader } from '../components';
 import { getFromStorage } from '../utils/mmkvStorage';
 import { LoginScreen, SplashScreen } from '../features/auth';
-import { AddScreen, DynamicScreen } from '../features/core';
-import { fetchSidebarData } from '../features/core/api/coreApi';
-import { CreateSiteScreen } from '../features/createSite';
+import { CreateAccountScreen } from '../features/createAccount'; // ✅ Import your CreateAccountScreen
+
+// 🧭 Import your static drawerList
+import { staticDrawerList } from '../data/drawerListPath'; // ✅ change this path to match your project
+import { AddServiceScreen } from '../features/service_management';
+import { AddCustomerScreen } from '../features/customers';
 
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
 
+// ✅ Helper function: filter drawer items based on user info
+const getFilteredDrawerList = (userData) => {
+    if (!userData) return [];
 
-const AppDrawer = ({ isLoggedIn, setIsLoggedIn }) => {
-    const [sidebarData, setSidebarData] = useState(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const { userCategory, userType } = userData;
+    const routesToShow = [];
 
-    useEffect(() => {
-        const getSidebarData = async () => {
-            setIsLoading(true);
-            if (isLoggedIn) {
-                try {
-                    const res  = await fetchSidebarData();  // res = { success, data }
-                    console.log("Parsed sidebar:", res?.data?.sidebar?.sections);
-
-                    if (res?.success && res?.data?.sidebar?.sections?.length) {
-                        setSidebarData(res?.data.sidebar.sections);
-                    } else {
-                        setSidebarData([]);
-                    }
-
-                } catch (error) {
-                    console.error('Error fetching sidebar data:', error);
-                     setSidebarData([]);
-                }
-            }
-            setIsLoading(false);
-        };
-        getSidebarData();
-    }, [isLoggedIn]);
-
-    // const drawerList = isLoggedIn ? (sidebarData || []) : drawerListBeforeLogin;
-    const drawerList = isLoggedIn && (sidebarData || []);
-
-    const transformApiData = (item) => {
-        return {
-            ...item,
-            route: item.route || item.id, // Use route if available, fallback to id
-            component: DynamicScreen, // Use our dynamic screen component
-            icon: item.icon // Keep the original icon string
-        };
-    };
-
-    const getAllScreens = () => {
-        let screens = [];
-        drawerList?.forEach(item => {
-            if (item.children) {
-                screens.push(...item.children.map(transformApiData));
-            } else {
-                screens.push(transformApiData(item));
-            }
-        });
-        return screens;
+    if (userCategory === 'service' && userType === 'B2C') {
+        routesToShow.push(
+            'Dashboard',
+            'Service Management',
+            'Service Invoices',
+            'Customers',
+            'Support',
+            'Subscription',
+            'Settings'
+        );
+    } else if (userCategory === 'product' && userType === 'B2C') {
+        routesToShow.push(
+            'Dashboard',
+            'Products',
+            'Customers',
+            'Invoices',
+            'Categories',
+            'Support',
+            'Subscription',
+            'Settings'
+        );
+    } else if (userCategory === 'product' && userType === 'B2B') {
+        routesToShow.push(
+            'Dashboard',
+            'Organizations',
+            'Group Organizations',
+            'Pricing List',
+            'Inventory',
+            'Categories',
+            'Products',
+            'Customers',
+            'Invoices',
+            'Support',
+            'Subscription',
+            'Settings'
+        );
     }
 
-    // Get all available screens
-    const screens = getAllScreens();
-    const initialRouteName = screens[0]?.route || 'Home';
+    return staticDrawerList.filter((item) => routesToShow.includes(item.label));
+};
+
+
+// 🧱 App Drawer (shown after login)
+const AppDrawer = ({ isLoggedIn, setIsLoggedIn }) => {
+    const [isLoading, setIsLoading] = useState(true);
+    const [drawerList, setDrawerList] = useState([]);
+
+    useEffect(() => {
+        const loadDrawerData = async () => {
+            const storedUser = getFromStorage('users');
+            const userData = storedUser || null;
+
+            const filteredList = getFilteredDrawerList(userData);
+            setDrawerList(filteredList);
+
+            setTimeout(() => setIsLoading(false), 400);
+        };
+        loadDrawerData();
+    }, []);
 
     if (isLoading) {
-        return <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-            <ActivityIndicator size="large" color={Colors.DEFAULT_SKY_BLUE} />
-        </View>;
+        return (
+            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                <ActivityIndicator size="large" color={Colors.DEFAULT_SKY_BLUE} />
+            </View>
+        );
     }
 
     if (!drawerList || drawerList.length === 0) {
@@ -87,23 +102,21 @@ const AppDrawer = ({ isLoggedIn, setIsLoggedIn }) => {
 
     return (
         <Drawer.Navigator
-            screenOptions={({ navigation }) => ({
-                drawerStyle: {
-                    backgroundColor: Colors.DEFAULT_WHITE,
-                },
-            })}
-            initialRouteName={screens[0]?.route || 'home'}
-            drawerContent={(props) => <CustomDrawerContent {...props} drawerList={drawerList} />}
+            screenOptions={{
+                drawerStyle: { backgroundColor: Colors.DEFAULT_WHITE },
+            }}
+            initialRouteName={drawerList[0]?.route || 'Dashboard'}
+            drawerContent={(props) => (
+                <CustomDrawerContent {...props} drawerList={drawerList} />
+            )}
         >
-            {screens.map((item, index) => (
+            {drawerList.map((item, index) => (
                 <Drawer.Screen
                     key={index}
-                    name={item.route || item.id}
+                    name={item.route}
                     component={item.component}
                     initialParams={{
-                        screenId: item.id,
                         title: item.label,
-                        description: item.description
                     }}
                     options={({ navigation }) => ({
                         header: () => (
@@ -117,26 +130,23 @@ const AppDrawer = ({ isLoggedIn, setIsLoggedIn }) => {
                     })}
                 />
             ))}
-
         </Drawer.Navigator>
-    )
-}
+    );
+};
 
-
+// 🧭 Root Navigation (controls login vs main app)
 const RootNavigator = () => {
-
     const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const [loading, setLoading] = useState(true); // show splash until check is done
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const checkLogin = async () => {
-            const token = getFromStorage('token');   // read from MMKV
+            const token = getFromStorage('token');
             if (token) {
                 setIsLoggedIn(true);
             }
             setLoading(false);
         };
-
         checkLogin();
     }, []);
 
@@ -155,17 +165,11 @@ const RootNavigator = () => {
                     {(props) => <LoginScreen {...props} setIsLoggedIn={setIsLoggedIn} />}
                 </Stack.Screen>
             )}
-            <Stack.Screen name="Add" component={AddScreen} options={{ headerShown: true }} />
-            <Stack.Screen name="CreateSite" component={CreateSiteScreen} options={{ headerShown: true }} />
+            <Stack.Screen name="CreateAccount" component={CreateAccountScreen} options={{ headerShown: true }} />
+            <Stack.Screen name="AddService" component={AddServiceScreen} options={{ headerShown: true }} />
+            <Stack.Screen name="AddCustomer" component={AddCustomerScreen} options={{ headerShown: true }} />
         </Stack.Navigator>
-    )
-}
+    );
+};
 
-export default RootNavigator
-
-{/* <Drawer.Screen name='Home' component={HomeScreen} />
-            <Drawer.Screen name='About' component={AboutScreen} />
-            <Drawer.Screen name='Features' component={FeaturesScreen} />
-            <Drawer.Screen name='Templates' component={TemplatesScreen} />
-            <Drawer.Screen name='Pricing' component={PricingScreen} />
-            <Drawer.Screen name='Industries' component={IndustriesScreen} /> */}
+export default RootNavigator;

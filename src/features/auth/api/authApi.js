@@ -9,7 +9,7 @@ import { API_HOST } from '@env';
 
 export const loginAPI = async (loginData) => {
     try {
-        const response = await fetch(`${API_HOST}/users/login`, {
+        const response = await fetch(`${API_HOST}/auth/login`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

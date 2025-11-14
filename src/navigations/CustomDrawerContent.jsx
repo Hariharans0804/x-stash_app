@@ -39,7 +39,7 @@ const CustomDrawerContent = (props) => {
                 <View style={styles.loginContainer}>
                     <Image source={Images.MAN} resizeMode="contain" style={styles.image} />
                     <View style={styles.loginTextContainer}>
-                        <Text numberOfLines={1} style={styles.loginTextName}>{loginUserData?.userName || 'Jhon Doe'}</Text>
+                        <Text numberOfLines={1} style={styles.loginTextName}>{loginUserData?.userBusinessName || 'Jhon Doe'}</Text>
                         <Text numberOfLines={1} style={styles.loginTextRole}>{loginUserData?.userEmail || 'jhon@gmail.com'}</Text>
                     </View>
                 </View>
@@ -194,105 +194,3 @@ const styles = StyleSheet.create({
 
 
 
-{/* {drawerList.map((item, i) => (
-                    <DrawerItem
-                        key={i}
-                        label={item.label}
-                        onPress={() => props.navigation.navigate(item.route)}
-                        icon={() =>
-                            <item.icon
-                                size={30}
-                                color={focusedRoute === item.route ? Colors.DEFAULT_WHITE : Colors.DEFAULT_SKY_BLUE}
-                            />
-                        }
-                        focused={focusedRoute === item.route}
-                        activeBackgroundColor={Colors.DEFAULT_SKY_BLUE}
-                        activeTintColor={Colors.DEFAULT_WHITE}
-                        inactiveTintColor={Colors.DEFAULT_SKY_BLUE}
-                        labelStyle={{
-                            fontSize: 20,
-                            lineHeight: 28,
-                            fontFamily: Fonts.POPPINS_SEMI_BOLD,
-                        }}
-                    />
-                ))} */}
-
-
-{/* <DrawerItem
-                    label="Home"
-                    onPress={() => props.navigation.navigate('Home')}
-                    icon={() =>
-                        <Home size={30} color={focusedRoute === 'Home' ? Colors.DEFAULT_WHITE : Colors.DEFAULT_SKY_BLUE} />
-                    }
-                    focused={focusedRoute === 'Home'}
-                    activeBackgroundColor={Colors.DEFAULT_SKY_BLUE}
-                    activeTintColor={Colors.DEFAULT_WHITE}
-                    inactiveTintColor={Colors.DEFAULT_SKY_BLUE}
-                    labelStyle={{ fontSize: 20, lineHeight: 20 * 1.4, fontFamily: Fonts.POPPINS_SEMI_BOLD, }}
-                >
-                </DrawerItem>
-                <DrawerItem
-                    label="About"
-                    onPress={() => props.navigation.navigate('About')}
-                    icon={() =>
-                        <Anvil size={30} color={focusedRoute === 'About' ? Colors.DEFAULT_WHITE : Colors.DEFAULT_SKY_BLUE} />
-                    }
-                    focused={focusedRoute === 'About'}
-                    activeBackgroundColor={Colors.DEFAULT_SKY_BLUE}
-                    activeTintColor={Colors.DEFAULT_WHITE}
-                    inactiveTintColor={Colors.DEFAULT_SKY_BLUE}
-                    labelStyle={{ fontSize: 20, lineHeight: 20 * 1.4, fontFamily: Fonts.POPPINS_SEMI_BOLD, }}
-                >
-                </DrawerItem>
-                <DrawerItem
-                    label="Features"
-                    onPress={() => props.navigation.navigate('Features')}
-                    icon={() =>
-                        <ShieldPlus size={30} color={focusedRoute === 'Features' ? Colors.DEFAULT_WHITE : Colors.DEFAULT_SKY_BLUE} />
-                    }
-                    focused={focusedRoute === 'Features'}
-                    activeBackgroundColor={Colors.DEFAULT_SKY_BLUE}
-                    activeTintColor={Colors.DEFAULT_WHITE}
-                    inactiveTintColor={Colors.DEFAULT_SKY_BLUE}
-                    labelStyle={{ fontSize: 20, lineHeight: 20 * 1.4, fontFamily: Fonts.POPPINS_SEMI_BOLD, }}
-                >
-                </DrawerItem>
-                <DrawerItem
-                    label="Templates"
-                    onPress={() => props.navigation.navigate('Templates')}
-                    icon={() =>
-                        <Layout size={30} color={focusedRoute === 'Templates' ? Colors.DEFAULT_WHITE : Colors.DEFAULT_SKY_BLUE} />
-                    }
-                    focused={focusedRoute === 'Templates'}
-                    activeBackgroundColor={Colors.DEFAULT_SKY_BLUE}
-                    activeTintColor={Colors.DEFAULT_WHITE}
-                    inactiveTintColor={Colors.DEFAULT_SKY_BLUE}
-                    labelStyle={{ fontSize: 20, lineHeight: 20 * 1.4, fontFamily: Fonts.POPPINS_SEMI_BOLD, }}
-                >
-                </DrawerItem>
-                <DrawerItem
-                    label="Pricing"
-                    onPress={() => props.navigation.navigate('Pricing')}
-                    icon={() =>
-                        <Gem size={30} color={focusedRoute === 'Pricing' ? Colors.DEFAULT_WHITE : Colors.DEFAULT_SKY_BLUE} />
-                    }
-                    focused={focusedRoute === 'Pricing'}
-                    activeBackgroundColor={Colors.DEFAULT_SKY_BLUE}
-                    activeTintColor={Colors.DEFAULT_WHITE}
-                    inactiveTintColor={Colors.DEFAULT_SKY_BLUE}
-                    labelStyle={{ fontSize: 20, lineHeight: 20 * 1.4, fontFamily: Fonts.POPPINS_SEMI_BOLD, }}
-                >
-                </DrawerItem>
-                <DrawerItem
-                    label="Industries"
-                    onPress={() => props.navigation.navigate('Industries')}
-                    icon={() =>
-                        <Factory size={30} color={focusedRoute === 'Industries' ? Colors.DEFAULT_WHITE : Colors.DEFAULT_SKY_BLUE} />
-                    }
-                    focused={focusedRoute === 'Industries'}
-                    activeBackgroundColor={Colors.DEFAULT_SKY_BLUE}
-                    activeTintColor={Colors.DEFAULT_WHITE}
-                    inactiveTintColor={Colors.DEFAULT_SKY_BLUE}
-                    labelStyle={{ fontSize: 20, lineHeight: 20 * 1.4, fontFamily: Fonts.POPPINS_SEMI_BOLD, }}
-                >
-                </DrawerItem> */}

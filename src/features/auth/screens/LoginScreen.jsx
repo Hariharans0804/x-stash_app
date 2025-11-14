@@ -49,17 +49,19 @@ const LoginScreen = ({ navigation, setIsLoggedIn }) => {
       // navigation.replace('App'); // replace stack so user can't go back
 
       // OPTIONAL: store token/user for later using mmkv storage
-      const { token } = data;
-      // const userName = user?.name;
-      // const userEmail = user?.email;
-      // const userRole = user.role;
+      const { token, user } = data;
+      const userBusinessName = user?.businessName;
+      const userCategory = user?.category;
+      const userType = user.userType;
+      const userEmail = user.email;
+      console.log('token', token);
 
-      // console.log('user', user);
+      console.log('user', user);
 
-      // saveToStorage('users', { userName, userEmail, userRole });
+      saveToStorage('users', { userBusinessName, userCategory, userType, userEmail });
       saveToStorage('token', token);
       // Check storage works
-      // console.log('Stored User:', getFromStorage('users'));
+      console.log('Stored User:', getFromStorage('users'));
       console.log('Stored Token:', getFromStorage('token'));
 
       Alert.alert('Success', 'Logged in successfully.');
@@ -197,11 +199,11 @@ const LoginScreen = ({ navigation, setIsLoggedIn }) => {
               )}
             </TouchableOpacity>
 
-            <TouchableOpacity 
-            style={{/*borderWidth:1,*/marginHorizontal: 20, marginVertical: 25, }}
-            onPress={()=>navigation.navigate('CreateSite')}
+            <TouchableOpacity
+              style={{/*borderWidth:1,*/marginHorizontal: 20, marginVertical: 25, }}
+              onPress={() => navigation.navigate('CreateAccount')}
             >
-              <Text style={[styles.subtitle, { fontFamily: Fonts.POPPINS_SEMI_BOLD, textAlign: 'center', textDecorationLine: 'underline' }]}>Create Site</Text>
+              <Text style={[styles.subtitle, { fontFamily: Fonts.POPPINS_SEMI_BOLD, textAlign: 'center', textDecorationLine: 'underline' }]}>Create Account</Text>
             </TouchableOpacity>
 
           </View>

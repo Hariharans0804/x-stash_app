@@ -17,7 +17,6 @@ const CustomHeader = ({ title, navigation, isLoggedIn, setIsLoggedIn }) => {
         console.log('Stored Token:', getFromStorage('token'));
 
         Alert.alert('Success', 'Logout successfully.');
-        // navigation.navigate('App', { screen: 'Dashboard' });
 
         // success case
         Toast.show({

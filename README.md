@@ -127,7 +127,15 @@ You can also set the name in app.json (used by Expo and some tools):
 After making changes, rebuild to see it on the emulator/home screen:
 
 npx react-native run-android
+npx react-native run-android --active-arch-only
 
+cd android
+gradlew clean
+gradlew assembleRelease
+
+
+npm start --reset-cache
+npx react-native start --reset-cache
 
 <!-- ========================================================== -->
 

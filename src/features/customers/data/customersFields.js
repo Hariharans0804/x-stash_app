@@ -1,0 +1,58 @@
+export const customerFields = [
+    {
+        key: 'name',
+        label: 'Customer Name',
+        type: 'text',
+        placeholder: "Enter Customer Name",
+        required: true,
+    },
+    {
+        key: "phone",
+        label: "Phone Number",
+        type: "text",
+        placeholder: "Enter phone number",
+        required: true,
+    },
+    {
+        key: "email",
+        label: "Email Address",
+        type: "text",
+        placeholder: "Enter email address",
+        required: true,
+    },
+    {
+        key: "street",
+        label: "Street Address",
+        type: "text",
+        placeholder: "Enter customer address",
+        required: true,
+    },
+    {
+        key: "city",
+        label: "City",
+        type: "text",
+        placeholder: "Enter city",
+        required: true,
+    },
+    {
+        key: "state",
+        label: "State",
+        type: "text",
+        placeholder: "Enter state",
+        required: true,
+    },
+    {
+        key: "zipCode",
+        label: "ZIP Code",
+        type: "text",
+        placeholder: "Enter ZIP code",
+        required: true,
+    },
+    {
+        key: "country",
+        label: "Country",
+        type: "text",
+        placeholder: "Enter country",
+        required: true,
+    },
+];
